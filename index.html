@@ -19,9 +19,26 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 .quiz{background:#101a2d;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:24px}.quiz label{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.quiz label:has(input:checked){border-color:var(--blue);background:#19334b}.feedback{min-height:24px;color:var(--green);font-size:14px;margin-top:8px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.editorbox{margin-top:22px;background:#0e1728;border:1px solid var(--line);border-radius:14px;padding:14px}.editorbox textarea{width:100%;min-height:190px;background:#070d18;color:#d9f3ff;border:1px solid #31435e;border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,monospace;resize:vertical}.preview{width:100%;height:230px;background:white;border:0;border-radius:10px;margin-top:10px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.maincard{min-height:0}}
-.tutor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 20px}.tutor h3{margin:0 0 5px}.gemini-mark{display:inline-block;width:48px;height:48px;padding:8px;box-sizing:border-box;vertical-align:-16px;margin-right:14px;background:#fff !important;background-color:#fff !important;border:3px solid #c4b5fd;border-radius:14px;box-shadow:0 0 0 4px rgba(167,139,250,.28),0 0 24px rgba(125,116,235,.75)}.tutor p{color:var(--muted);margin:0 0 10px}.tutor textarea{width:100%;min-height:78px;background:#070d18;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px}.tutor-answer{white-space:pre-wrap;background:#0b1425;border-radius:10px;padding:12px;margin-top:12px;min-height:42px;color:#d9e5fa}.tutor-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.tutor-debug{display:block!important;visibility:visible!important;opacity:1!important;margin-top:12px;padding:12px 14px;border:1px solid #5cc8ff;border-left:4px solid #5cc8ff;border-radius:10px;background:#081a2c;color:#d9f3ff!important;font-size:13px;line-height:1.55;overflow-wrap:anywhere;min-height:42px}.tutor-debug strong{color:#5cc8ff} .fallback-notice{display:none;margin-top:12px;padding:12px 14px;border:1px solid #e6b85c;border-left:4px solid #e6b85c;border-radius:10px;background:#2a2417;color:#fff0c2;font-size:14px;line-height:1.55}.fallback-notice.visible{display:block}.fallback-notice strong{color:#ffd477} .brand-gemini{display:inline-block;width:42px;height:42px;padding:7px;box-sizing:border-box;vertical-align:-11px;margin-right:12px;background:#fff !important;background-color:#fff !important;border:3px solid #c4b5fd;border-radius:13px;box-shadow:0 0 0 4px rgba(167,139,250,.28),0 0 22px rgba(125,116,235,.75)}</style></head>
+.tutor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 20px}.tutor h3{margin:0 0 5px}.gemini-mark{display:inline-block;width:48px;height:48px;padding:8px;box-sizing:border-box;vertical-align:-16px;margin-right:14px;background:#fff !important;background-color:#fff !important;border:3px solid #c4b5fd;border-radius:14px;box-shadow:0 0 0 4px rgba(167,139,250,.28),0 0 24px rgba(125,116,235,.75)}.tutor p{color:var(--muted);margin:0 0 10px}.tutor textarea{width:100%;min-height:78px;background:#070d18;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px}.tutor-answer{white-space:pre-wrap;background:#0b1425;border-radius:10px;padding:12px;margin-top:12px;min-height:42px;color:#d9e5fa}.tutor-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.tutor-debug{display:block!important;visibility:visible!important;opacity:1!important;margin-top:12px;padding:12px 14px;border:1px solid #5cc8ff;border-left:4px solid #5cc8ff;border-radius:10px;background:#081a2c;color:#d9f3ff!important;font-size:13px;line-height:1.55;overflow-wrap:anywhere;min-height:42px}.tutor-debug strong{color:#5cc8ff} .fallback-notice{display:none;margin-top:12px;padding:12px 14px;border:1px solid #e6b85c;border-left:4px solid #e6b85c;border-radius:10px;background:#2a2417;color:#fff0c2;font-size:14px;line-height:1.55}.fallback-notice.visible{display:block}.fallback-notice strong{color:#ffd477} .brand-gemini{display:inline-block;width:42px;height:42px;padding:7px;box-sizing:border-box;vertical-align:-11px;margin-right:12px;background:#fff !important;background-color:#fff !important;border:3px solid #c4b5fd;border-radius:13px;box-shadow:0 0 0 4px rgba(167,139,250,.28),0 0 22px rgba(125,116,235,.75)}
+.auth-button{white-space:nowrap}
+.auth-panel{display:none;position:fixed;inset:0;z-index:1000;background:#050914dd;align-items:center;justify-content:center;padding:18px}
+.auth-panel.open{display:flex}
+.auth-card{width:min(100%,430px);background:#131c31;border:1px solid #385071;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0009}
+.auth-card h2{margin:0 0 8px}.auth-card p{color:#a9b8d2}
+.auth-card input{width:100%;padding:12px;border:1px solid #385071;border-radius:10px;background:#080e1a;color:#edf3ff;margin:8px 0 12px}
+.auth-row{display:flex;gap:9px;flex-wrap:wrap}.auth-status{min-height:24px;margin-top:12px;font-size:14px;color:#69e0b2}
+.auth-user{font-size:13px;color:#a9b8d2}
+</style></head>
 <body>
-<header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div></header>
+<header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div><div class="auth-row"><span class="auth-user" id="auth-user" aria-live="polite">Not signed in</span><button class="primary auth-button" id="auth-open">Sign in</button></div></header>
+<div class="auth-panel" id="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="auth-card"><h2 id="auth-title">Sign in to the academy</h2><p>We’ll email you a secure, one-time sign-in link. No password needed.</p>
+    <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" value="shaheda.jamal11@gmail.com" required>
+    <div class="auth-row"><button class="primary" id="auth-send">Send sign-in link</button><button id="auth-close">Close</button><button id="auth-logout" hidden>Sign out</button></div>
+    <div class="auth-status" id="auth-status" role="status" aria-live="polite"></div>
+    <p class="small">Staging test: sign-in is currently restricted to the academy owner’s test email. Pro access and payments are not enabled yet.</p>
+  </div>
+</div>
 <div class="wrap">
 <section class="hero"><h2>Go from curious to capable.</h2><p>A practical coding academy for everyone. Learn the foundations, understand the concepts, practise in the browser, and build projects that grow in difficulty.</p><div class="stats"><div class="stat">📚 <b id="total">36</b> lessons</div><div class="stat">✅ <b id="completed">0</b> completed</div><div class="stat">⭐ <b id="xp">0</b> XP earned</div><div class="stat">🎯 <b id="progress">0%</b> progress</div></div></section>
 <section class="tutor" aria-labelledby="tutor-title"><h3 id="tutor-title"><img class="gemini-mark" id="tutor-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> <span id="tutor-brand-name">Google Gemini</span> — your coding tutor</h3><p>Ask a question about coding, lessons, or a project. Your message is sent securely to the academy's AI tutor.</p><textarea id="tutor-question" placeholder="For example: Explain JavaScript loops with a simple example…"></textarea><div class="tutor-actions"><button class="primary" id="tutor-ask">Ask the tutor</button><span class="small" id="tutor-status" aria-live="polite">Gemma is first choice; backup models are used only if needed.</span></div><div class="fallback-notice" id="tutor-transparency" role="status" aria-live="polite"></div><div class="tutor-debug" id="tutor-debug" role="status" aria-live="polite"><strong>TUTOR DIAGNOSTICS</strong><br>Waiting for your next question. After you ask, this box will show the requested model, actual model, fallback status, build, and request ID.</div><div class="tutor-answer" id="tutor-answer" aria-live="polite">Your tutor's answer will appear here.</div></section>
@@ -144,4 +161,60 @@ $("#tutor-ask").addEventListener("click",async()=>{
  finally{button.disabled=false;}
 });
 $("#search").addEventListener("input",renderList);renderFilters();renderList();updateStats();showLesson(0);
+
+const AUTH_API = "https://code-with-gemini-auth-staging.shaheda-jamal11.workers.dev";
+const authPanel = document.querySelector("#auth-panel");
+const authStatus = document.querySelector("#auth-status");
+const authUser = document.querySelector("#auth-user");
+const authOpen = document.querySelector("#auth-open");
+const authLogout = document.querySelector("#auth-logout");
+function showAuthStatus(message, good=false){authStatus.textContent=message;authStatus.style.color=good?"#69e0b2":"#ffd28a";}
+function openAuth(){authPanel.classList.add("open");}
+function closeAuth(){authPanel.classList.remove("open");}
+function getSession(){try{return sessionStorage.getItem("cwg_auth_session")||"";}catch(e){return "";}}
+function setSession(token){try{sessionStorage.setItem("cwg_auth_session",token);}catch(e){}}
+async function refreshAuth(){
+ const token=getSession();
+ if(!token){authUser.textContent="Not signed in";authOpen.textContent="Sign in";authLogout.hidden=true;return;}
+ try{
+  const r=await fetch(AUTH_API+"/auth/me",{headers:{Authorization:"Bearer "+token}});
+  const d=await r.json();
+  if(!r.ok||!d.authenticated){sessionStorage.removeItem("cwg_auth_session");authUser.textContent="Not signed in";authOpen.textContent="Sign in";authLogout.hidden=true;return;}
+  authUser.textContent="Signed in: "+d.email;authOpen.textContent="Account";authLogout.hidden=false;
+ }catch(e){authUser.textContent="Sign-in status unavailable";}
+}
+authOpen.addEventListener("click",openAuth);
+document.querySelector("#auth-close").addEventListener("click",closeAuth);
+authPanel.addEventListener("click",e=>{if(e.target===authPanel)closeAuth();});
+document.querySelector("#auth-send").addEventListener("click",async()=>{
+ const email=document.querySelector("#auth-email").value.trim();
+ if(!email){showAuthStatus("Enter your email address.");return;}
+ const b=document.querySelector("#auth-send");b.disabled=true;showAuthStatus("Sending your secure link…");
+ try{
+  const r=await fetch(AUTH_API+"/auth/request-link",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Could not send the link.");
+  showAuthStatus("Email sent! Open the message and tap its sign-in link. It expires in 15 minutes.",true);
+ }catch(e){showAuthStatus(e.message||"Connection problem. Please try again.");}
+ finally{b.disabled=false;}
+});
+authLogout.addEventListener("click",async()=>{
+ const token=getSession();
+ try{if(token)await fetch(AUTH_API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
+ try{sessionStorage.removeItem("cwg_auth_session");}catch(e){}
+ await refreshAuth();showAuthStatus("You have signed out.",true);
+});
+async function handleAuthLink(){
+ const params=new URLSearchParams(location.search),token=params.get("auth_token");
+ if(!token)return;
+ openAuth();showAuthStatus("Verifying your one-time sign-in link…");
+ try{
+  const r=await fetch(AUTH_API+"/auth/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"This link could not be verified.");
+  setSession(d.session_token);history.replaceState({},document.title,location.pathname+location.hash);
+  await refreshAuth();showAuthStatus("You’re signed in. Welcome back!",true);
+ }catch(e){showAuthStatus(e.message||"Could not verify this link.");}
+}
+refreshAuth();handleAuthLink();
+
 </script></body></html>
