@@ -28,6 +28,14 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 .auth-card input{width:100%;padding:12px;border:1px solid #385071;border-radius:10px;background:#080e1a;color:#edf3ff;margin:8px 0 12px}
 .auth-row{display:flex;gap:9px;flex-wrap:wrap}.auth-status{min-height:24px;margin-top:12px;font-size:14px;color:#69e0b2}
 .auth-user{font-size:13px;color:#a9b8d2}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 24px}
+.plan-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.plan-card.pro{border-color:var(--accent);box-shadow:0 10px 35px #0002}
+.plan-card h3{margin:0 0 8px}.plan-price{font-size:28px;font-weight:800;margin:10px 0}
+.plan-card ul{padding-left:20px;color:var(--muted);line-height:1.7}
+.plan-status{min-height:22px;color:var(--muted);font-size:13px;margin-top:10px}
+.plan-card button{margin:5px 6px 0 0}
 </style></head>
 <body>
 <header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div><div class="auth-row"><span class="auth-user" id="auth-user" aria-live="polite">Not signed in</span><button class="primary auth-button" id="auth-open">Sign in</button></div></header>
@@ -41,6 +49,10 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 </div>
 <div class="wrap">
 <section class="hero"><h2>Go from curious to capable.</h2><p>A practical coding academy for everyone. Learn the foundations, understand the concepts, practise in the browser, and build projects that grow in difficulty.</p><div class="stats"><div class="stat">📚 <b id="total">36</b> lessons</div><div class="stat">✅ <b id="completed">0</b> completed</div><div class="stat">⭐ <b id="xp">0</b> XP earned</div><div class="stat">🎯 <b id="progress">0%</b> progress</div></div></section>
+<section class="plans" aria-label="Academy plans">
+<div class="plan-card"><h3>Free</h3><div class="plan-price">A$0 <span class="small">/ forever</span></div><ul><li>Access to the free curriculum</li><li>Save lesson progress</li><li>Practise coding in your browser</li></ul><span class="small">Your free access stays available.</span></div>
+<div class="plan-card pro"><h3>Pro</h3><div class="plan-price">A$2 <span class="small">/ month</span></div><ul><li>Everything in Free</li><li>30-day free trial</li><li>Card required to start; no charge during the trial</li><li>Automatically renews at A$2/month after the trial</li></ul><button class="primary" id="pro-start">Start 30-day free trial</button><button id="pro-manage" hidden>Manage billing</button><div class="plan-status" id="pro-status" role="status" aria-live="polite">Sign in to check your membership.</div></div>
+</section>
 <section class="tutor" aria-labelledby="tutor-title"><h3 id="tutor-title"><img class="gemini-mark" id="tutor-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> <span id="tutor-brand-name">Google Gemini</span> — your coding tutor</h3><p>Ask a question about coding, lessons, or a project. Your message is sent securely to the academy's AI tutor.</p><textarea id="tutor-question" placeholder="For example: Explain JavaScript loops with a simple example…"></textarea><div class="tutor-actions"><button class="primary" id="tutor-ask">Ask the tutor</button><span class="small" id="tutor-status" aria-live="polite">Gemma is first choice; backup models are used only if needed.</span></div><div class="fallback-notice" id="tutor-transparency" role="status" aria-live="polite"></div><div class="tutor-debug" id="tutor-debug" role="status" aria-live="polite"><strong>TUTOR DIAGNOSTICS</strong><br>Waiting for your next question. After you ask, this box will show the requested model, actual model, fallback status, build, and request ID.</div><div class="tutor-answer" id="tutor-answer" aria-live="polite">Your tutor's answer will appear here.</div></section>
 <div class="layout"><aside class="side"><h3>Academy curriculum</h3><input class="search" id="search" placeholder="Search lessons or topics…"><div class="filters" id="filters"></div><div id="lessonlist"></div><p class="small">Your progress is saved on this device.</p></aside>
 <main class="maincard" id="lesson"></main></div>
@@ -215,6 +227,33 @@ async function handleAuthLink(){
   await refreshAuth();showAuthStatus("You’re signed in. Welcome back!",true);
  }catch(e){showAuthStatus(e.message||"Could not verify this link.");}
 }
-refreshAuth();handleAuthLink();
+
+const BILLING_API = "https://code-with-gemini-ai.shaheda-jamal11.workers.dev";
+const proStart=document.querySelector("#pro-start"),proManage=document.querySelector("#pro-manage"),proStatus=document.querySelector("#pro-status");
+async function refreshProStatus(){
+ const token=getSession();if(!token){proStatus.textContent="Sign in to check your membership.";proManage.hidden=true;return;}
+ try{const r=await fetch(BILLING_API+"/billing/status",{headers:{Authorization:"Bearer "+token}});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check membership.");
+ const s=d.subscription;if(!s||!["trialing","active","past_due"].includes(s.status)){proStatus.textContent="No active Pro subscription yet.";proManage.hidden=true;return;}
+ proManage.hidden=false;let label=s.status==="trialing"?"Free trial active":s.status==="active"?"Pro membership active":"Payment needs attention";
+ if(s.trial_end)label+=" · trial ends "+new Date(Number(s.trial_end)*1000).toLocaleDateString();
+ proStatus.textContent=label;
+ }catch(e){proStatus.textContent="Membership status could not be loaded. Please try again.";}
+}
+proStart.addEventListener("click",async()=>{
+ const token=getSession();if(!token){openAuth();showAuthStatus("Please sign in before starting Pro.");return;}
+ proStart.disabled=true;proStatus.textContent="Opening secure Stripe Checkout…";
+ try{const key="pro_"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"_"+Math.random().toString(36).slice(2));
+ const r=await fetch(BILLING_API+"/billing/checkout",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({idempotency_key:key})});
+ const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not start checkout.");if(!d.url)throw new Error("Stripe did not return a checkout link.");location.href=d.url;
+ }catch(e){proStatus.textContent=e.message||"Could not open checkout.";proStart.disabled=false;}
+});
+proManage.addEventListener("click",async()=>{
+ const token=getSession();if(!token){openAuth();return;}
+ proManage.disabled=true;proStatus.textContent="Opening billing management…";
+ try{const r=await fetch(BILLING_API+"/billing/portal",{method:"POST",headers:{Authorization:"Bearer "+token}});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not open billing management.");location.href=d.url;}
+ catch(e){proStatus.textContent=e.message||"Could not open billing management.";proManage.disabled=false;}
+});
+
+refreshAuth().then(refreshProStatus);handleAuthLink();
 
 </script></body></html>
