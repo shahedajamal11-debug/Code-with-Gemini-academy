@@ -271,6 +271,7 @@ async function handleProReturn(){
  try{const r=await fetch(BILLING_API+"/billing/refresh",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({session_id:sessionId})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not confirm checkout.");proStatus.textContent="Your Stripe checkout is confirmed. Updating membership…";history.replaceState({},document.title,location.pathname+location.hash);await refreshProStatus();}
  catch(e){proStatus.textContent=e.message||"Checkout confirmation is still pending. Refresh shortly.";}
 }
-\nrefreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
+
+refreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
 
 </script></body></html>
