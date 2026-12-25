@@ -214,7 +214,7 @@ authLogout.addEventListener("click",async()=>{
  const token=getSession();
  try{if(token)await fetch(AUTH_API+"/auth/logout",{method:"POST",headers:{Authorization:"Bearer "+token}});}catch(e){}
  try{sessionStorage.removeItem("cwg_auth_session");}catch(e){}
- await refreshAuth();showAuthStatus("You have signed out.",true);
+ await refreshAuth();await refreshProStatus();showAuthStatus("You have signed out.",true);
 });
 async function handleAuthLink(){
  const params=new URLSearchParams(location.search),token=params.get("auth_token");
@@ -224,7 +224,7 @@ async function handleAuthLink(){
   const r=await fetch(AUTH_API+"/auth/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"This link could not be verified.");
   setSession(d.session_token);history.replaceState({},document.title,location.pathname+location.hash);
-  await refreshAuth();showAuthStatus("You’re signed in. Welcome back!",true);
+  await refreshAuth();await refreshProStatus();showAuthStatus("You’re signed in. Welcome back!",true);
  }catch(e){showAuthStatus(e.message||"Could not verify this link.");}
 }
 
@@ -254,6 +254,15 @@ proManage.addEventListener("click",async()=>{
  catch(e){proStatus.textContent=e.message||"Could not open billing management.";proManage.disabled=false;}
 });
 
-refreshAuth().then(refreshProStatus);handleAuthLink();
+
+async function handleProReturn(){
+ const params=new URLSearchParams(location.search),sessionId=params.get("session_id");
+ if(params.get("pro")!=="success"||!sessionId)return;
+ const token=getSession();if(!token){proStatus.textContent="Checkout completed. Sign in again to sync your Pro membership.";return;}
+ proStatus.textContent="Confirming your Pro trial with Stripe…";
+ try{const r=await fetch(BILLING_API+"/billing/refresh",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({session_id:sessionId})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not confirm checkout.");proStatus.textContent="Your Stripe checkout is confirmed. Updating membership…";history.replaceState({},document.title,location.pathname+location.hash);await refreshProStatus();}
+ catch(e){proStatus.textContent=e.message||"Checkout confirmation is still pending. Refresh shortly.";}
+}
+\nrefreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
 
 </script></body></html>
