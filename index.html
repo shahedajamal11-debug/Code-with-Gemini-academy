@@ -36,9 +36,34 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 .plan-card ul{padding-left:20px;color:var(--muted);line-height:1.7}
 .plan-status{min-height:22px;color:var(--muted);font-size:13px;margin-top:10px}
 .plan-card button{margin:5px 6px 0 0}
-.pro-studio{margin:24px 0;padding:20px;border:1px solid #6d5bd0;border-radius:18px;background:linear-gradient(145deg,#111d34,#211b3c)}.pro-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pro-studio h2{margin:0 0 8px}.pro-tag{padding:6px 11px;border:1px solid #b9a8ff;border-radius:999px;color:#d9ceff;font-size:12px;font-weight:800;letter-spacing:1px}.pro-lock{margin-top:14px;padding:18px;border:1px dashed #8b7bd2;border-radius:14px;background:#11182b}.pro-lock h3{margin-top:0}.pro-unlocked{color:#8de7bf}.pro-unlocked span{font-weight:800}.pro-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}.pro-project{padding:16px;border:1px solid #59638b;border-radius:14px;background:#10182b}.pro-project h3{margin:4px 0 8px}.pro-project details{margin-top:12px}.pro-project summary{cursor:pointer;color:#cfc4ff;font-weight:700}.pro-project ol{padding-left:20px;line-height:1.6}.pro-checklist{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #394663}.pro-checklist label{display:flex;gap:8px;align-items:flex-start}.pro-checklist input{margin-top:4px}#pro-studio-content[hidden]{display:none!important}@media(max-width:600px){.pro-studio{padding:15px}.pro-studio-heading{flex-direction:column}}</style></head>
+.pro-studio{margin:24px 0;padding:20px;border:1px solid #6d5bd0;border-radius:18px;background:linear-gradient(145deg,#111d34,#211b3c)}.pro-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pro-studio h2{margin:0 0 8px}.pro-tag{padding:6px 11px;border:1px solid #b9a8ff;border-radius:999px;color:#d9ceff;font-size:12px;font-weight:800;letter-spacing:1px}.pro-lock{margin-top:14px;padding:18px;border:1px dashed #8b7bd2;border-radius:14px;background:#11182b}.pro-lock h3{margin-top:0}.pro-unlocked{color:#8de7bf}.pro-unlocked span{font-weight:800}.pro-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}.pro-project{padding:16px;border:1px solid #59638b;border-radius:14px;background:#10182b}.pro-project h3{margin:4px 0 8px}.pro-project details{margin-top:12px}.pro-project summary{cursor:pointer;color:#cfc4ff;font-weight:700}.pro-project ol{padding-left:20px;line-height:1.6}.pro-checklist{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #394663}.pro-checklist label{display:flex;gap:8px;align-items:flex-start}.pro-checklist input{margin-top:4px}#pro-studio-content[hidden]{display:none!important}@media(max-width:600px){.pro-studio{padding:15px}.pro-studio-heading{flex-direction:column}}
+/* Code With Aura exclusive member screen */
+#aura-back-free{display:none;position:fixed;top:10px;left:10px;z-index:1100;padding:7px 11px;border-radius:999px;background:#17152b;border:1px solid #b9a8ff;color:#f0eaff;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0008}
+#aura-view-open[hidden]{display:none!important}
+.aura-hero{display:none;margin:76px 0 22px;padding:30px;border:1px solid #8c76ed;border-radius:24px;background:radial-gradient(circle at 85% 15%,#6c4ec455,transparent 35%),linear-gradient(125deg,#17152f,#242047 58%,#142c48);box-shadow:0 18px 55px #05081788}
+.aura-hero .eyebrow{color:#c9bbff;font-size:11px;font-weight:800;letter-spacing:2px}
+.aura-hero h2{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 12px}
+.aura-hero p{color:#d5d2f0;max-width:760px}
+.aura-feature-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-top:22px}
+.aura-feature{padding:13px;border:1px solid #7669b4;border-radius:13px;background:#100f27aa;font-size:13px;color:#eeeaff}
+body.aura-pro-screen{background:radial-gradient(ellipse at 50% -10%,#493b83 0,transparent 48%),#080a18}
+body.aura-pro-screen #aura-back-free{display:block}
+body.aura-pro-screen header{padding-left:62px;background:#0a0b1acc;border-bottom-color:#453a72}
+body.aura-pro-screen header .brand h1{font-size:0}
+body.aura-pro-screen header .brand h1:after{content:"CODE WITH AURA";font-size:19px;letter-spacing:1.5px;color:#e9e1ff}
+body.aura-pro-screen header .brand p{color:#c5b9f5}
+body.aura-pro-screen .wrap>.hero,body.aura-pro-screen .wrap>.plans{display:none!important}
+body.aura-pro-screen .aura-hero{display:block}
+body.aura-pro-screen .pro-studio{margin-top:0;border-color:#8c76ed;background:linear-gradient(145deg,#14172d,#211a3e);box-shadow:0 15px 45px #0005}
+body.aura-pro-screen .tutor{border-color:#7566bc;background:#14152b}
+body.aura-pro-screen .side,body.aura-pro-screen .maincard{border-color:#655a9d}
+body.aura-pro-screen .side h3{color:#dcd2ff}
+body.aura-pro-screen footer{color:#aaa0d2}
+@media(max-width:600px){.aura-hero{padding:20px;margin-top:70px}}
+</style></head>
 <body>
-<header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div><div class="auth-row"><span class="auth-user" id="auth-user" aria-live="polite">Not signed in</span><button class="primary auth-button" id="auth-open" type="button" onclick="openAuth()">Sign in</button></div></header>
+<header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div><div class="auth-row"><span class="auth-user" id="auth-user" aria-live="polite">Not signed in</span><button id="aura-view-open" type="button" hidden onclick="showAuraProScreen()">Open Aura Pro</button><button class="primary auth-button" id="auth-open" type="button" onclick="openAuth()">Sign in</button></div></header>
+<button id="aura-back-free" type="button" onclick="showFreeAcademy()">← Back to Free</button>
 <div class="auth-panel" id="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
   <div class="auth-card"><h2 id="auth-title">Sign in to the academy</h2><p>We’ll email you a secure, one-time sign-in link. No password needed.</p>
     <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" value="shaheda.jamal11@gmail.com" required>
@@ -48,6 +73,7 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
   </div>
 </div>
 <div class="wrap">
+<section class="aura-hero" aria-label="Aura Pro welcome"><p class="eyebrow">EXCLUSIVE MEMBER EXPERIENCE</p><h2>Welcome to Code With Aura Pro ✨</h2><p>Your premium coding workspace. Learn beyond the basics, get guided by Google Gemini, build portfolio-ready projects and sharpen your skills with practical challenges.</p><div class="aura-feature-row"><div class="aura-feature">✦ Google Gemini lesson coach</div><div class="aura-feature">⌘ Advanced coding lessons</div><div class="aura-feature">🚀 Guided project studio</div><div class="aura-feature">🏆 Progress & achievements</div></div></section>
 <section class="hero"><h2>Go from curious to capable.</h2><p>A practical coding academy for everyone. Learn the foundations, understand the concepts, practise in the browser, and build projects that grow in difficulty.</p><div class="stats"><div class="stat">📚 <b id="total">36</b> lessons</div><div class="stat">✅ <b id="completed">0</b> completed</div><div class="stat">⭐ <b id="xp">0</b> XP earned</div><div class="stat">🏅 <b id="achievement-count">0</b> achievements</div><div class="stat">🎯 <b id="progress">0%</b> progress</div></div><div class="achievement-list" id="achievement-list" aria-live="polite"><span class="small">Complete a lesson to earn your first achievement.</span></div></section>
 <section class="plans" aria-label="Academy plans">
 <div class="plan-card"><h3>Free</h3><div class="plan-price">A$0 <span class="small">/ forever</span></div><ul><li>Access to the free curriculum</li><li>Save lesson progress</li><li>Practise coding in your browser</li></ul><span class="small">Your free access stays available.</span></div>
@@ -286,12 +312,21 @@ async function handleAuthLink(){
 const BILLING_API = "https://code-with-gemini-ai.shaheda-jamal11.workers.dev";
 const proStart=document.querySelector("#pro-start"),proManage=document.querySelector("#pro-manage"),proStatus=document.querySelector("#pro-status");
 let proAccess=false;
+function showAuraProScreen(){
+ if(!proAccess)return;
+ document.body.classList.add("aura-pro-screen");
+}
+function showFreeAcademy(){
+ document.body.classList.remove("aura-pro-screen");
+}
 function setProAccess(enabled){
  proAccess=!!enabled;
- const locked=$("#pro-studio-lock"),content=$("#pro-studio-content");
+ const locked=$("#pro-studio-lock"),content=$("#pro-studio-content"),open=$("#aura-view-open");
  if(locked)locked.hidden=proAccess;
  if(content)content.hidden=!proAccess;
  if(proStart)proStart.hidden=proAccess;
+ if(open)open.hidden=!proAccess;
+ if(proAccess)showAuraProScreen();else showFreeAcademy();
 }
 function updateProProjectProgress(){
  const tasks=[...document.querySelectorAll("[data-pro-task]")];
