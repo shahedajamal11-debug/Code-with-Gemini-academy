@@ -454,12 +454,15 @@ async function refreshProStatus(){
   const r=await fetch(BILLING_API+"/billing/status",{headers:{Authorization:"Bearer "+token}});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check membership.");
   const s=d.subscription;
-  const eligible=!!s&&["trialing","active"].includes(s.status);
-  setProAccess(eligible);
-  if(!s||!["trialing","active","past_due"].includes(s.status)){proStatus.textContent="No active Pro subscription yet.";proManage.hidden=true;return;}
+  let maxActive=false;
+  try{const mr=await fetch(BILLING_API+"/max/status",{headers:{Authorization:"Bearer "+token}});const md=await mr.json();maxActive=!!mr.ok&&!!md.active;}catch(e){}
+  const proActive=!!s&&["trialing","active"].includes(s.status);
+  setProAccess(proActive||maxActive);
+  if(!s||!["trialing","active","past_due"].includes(s.status)){proStatus.textContent=maxActive?"Max membership active — Pro features are included.":"No active Pro subscription yet.";proManage.hidden=true;return;}
   proManage.hidden=false;
   let label=s.status==="trialing"?"Free trial active":s.status==="active"?"Pro membership active":"Payment needs attention";
   if(s.trial_end)label+=" · trial ends "+new Date(Number(s.trial_end)*1000).toLocaleDateString();
+  if(maxActive)label+=" · Max features also active";
   proStatus.textContent=label;
  }catch(e){setProAccess(false);proStatus.textContent="Membership status could not be loaded. Please try again.";}
 }
