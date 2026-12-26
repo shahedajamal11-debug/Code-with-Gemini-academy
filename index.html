@@ -395,7 +395,7 @@ async function refreshMaxStatus(){
   const r=await fetch(BILLING_API+"/max/status",{headers:{Authorization:"Bearer "+token}});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check Max membership.");
   const active=!!d.active;if(lock)lock.hidden=active;if(content)content.hidden=!active;
-  if(active){const label=d.plan==="lifetime"?"Lifetime Max access active":d.plan==="weekly"?"Max weekly membership active":"Max quarterly membership active";if(status)status.textContent=label;if(planStatus)planStatus.textContent=label+" · Gemini Helium is ready.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=true);}
+  if(active){const label=d.plan==="lifetime"?"Lifetime Max access active":d.plan==="weekly"?"Max weekly membership active":"Max quarterly membership active";if(status)status.textContent=label+" · "+(Number(d.lessons_remaining??10))+" of 10 new lessons left today";if(planStatus)planStatus.textContent=label+" · Gemini Helium is ready.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=true);}
   else{if(status)status.textContent="No active Max membership. Choose weekly, quarterly or lifetime below.";if(planStatus)planStatus.textContent="Choose a Max plan to unlock the AI Lesson Studio.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=false);}
  }catch(e){if(lock)lock.hidden=false;if(content)content.hidden=true;if(status)status.textContent=e.message;if(planStatus)planStatus.textContent=e.message;}
 }
@@ -426,16 +426,18 @@ async function handleMaxReturn(){
   history.replaceState({},document.title,location.pathname+location.hash);await refreshMaxStatus();
  }catch(e){if(status)status.textContent=e.message||"Checkout confirmation is still pending. Refresh shortly.";}
 }
+let maxLessonSessionId="";
 async function runMaxAI(mode){
  const status=$("#max-studio-status"),output=$(mode==="review"?"#max-review-output":"#max-lesson-output"),button=$(mode==="review"?"#max-review":"#max-generate");
  const token=getSession();if(!token){openAuth();if(status)status.textContent="Please sign in first.";return;}
  const topic=$("#max-topic").value.trim(),level=$("#max-level").value,code=$("#max-code").value,request=$("#max-request").value.trim();
+ if(mode==="lesson")maxLessonSessionId="maxlesson_"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"_"+Math.random().toString(36).slice(2));
  if(mode==="review"&&!code.trim()){output.textContent="Paste your code first, then ask Max to inspect it.";return;}
  button.disabled=true;output.textContent=mode==="review"?"Max is inspecting your code and tracing the mistakes…":"Gemini Helium is building your lesson step by step…";if(status)status.textContent="Connecting to Google Gemini Helium · no fallback model.";
  try{
-  const response=await fetch("https://code-with-gemini-ai.shaheda-jamal11.workers.dev/max/lesson",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({mode,topic,level,code,request})});
+  const response=await fetch("https://code-with-gemini-ai.shaheda-jamal11.workers.dev/max/lesson",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({mode,topic,level,code,request,lesson_session_id:maxLessonSessionId})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||"Max could not complete this request.");
-  output.textContent=data.reply||"No lesson text was returned.";if(status)status.textContent="Answered by "+(data.model||"Google Gemini Helium")+" · no fallback was used.";
+  output.textContent=data.reply||"No lesson text was returned.";if(status)status.textContent="Answered by "+(data.model||"Google Gemini Helium")+" · no fallback was used."+(mode==="lesson"&&Number.isFinite(data.lessons_remaining)?" · "+data.lessons_remaining+" of 10 new lessons left today":" · code reviews do not use lesson credits");
  }catch(error){output.textContent=error.message;if(status)status.textContent="Max could not connect. Check your membership or try again.";}
  finally{button.disabled=false;}
 }
