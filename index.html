@@ -242,7 +242,7 @@ function setTutorLogo(model) {
   }
   const pretty = String(model || "AI tutor").split("/").pop().replace(":free", "").replaceAll("-", " ").replaceAll("_", " ");
   const brand = document.querySelector("#tutor-brand-name");
-  if (brand) brand.textContent = vendor === "google" ? "Google · " + pretty : vendor + " · " + pretty;
+  if (brand) brand.textContent = vendor === "google" ? "Gemini 3.8 Flash" : vendor + " · " + pretty;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("#tutor-ask").addEventListener("click",async()=>{
