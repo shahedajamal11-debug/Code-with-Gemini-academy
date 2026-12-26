@@ -100,7 +100,7 @@ body.aura-pro-screen footer{color:#aaa0d2}
 <section class="plans" aria-label="Academy plans">
 <div class="plan-card"><h3>Free</h3><div class="plan-price">A$0 <span class="small">/ forever</span></div><ul><li>Access to the free curriculum</li><li>Save lesson progress</li><li>Practise coding in your browser</li></ul><span class="small">Your free access stays available.</span></div>
 <div class="plan-card pro"><h3>Code With Aura</h3><div class="plan-price">A$2 <span class="small">/ month</span></div><ul><li>Everything in Free</li><li>Three guided Pro project builds</li><li>Saved project milestones and portfolio practice</li><li>30-day free trial</li><li>Card required to start; no charge during the trial</li><li>Automatically renews at A$2/month after the trial</li></ul><button class="primary" id="pro-start" type="button" onclick="startProCheckout()">Start 30-day free trial</button><button id="pro-manage" hidden>Manage billing</button><p class="small">TEST MODE ONLY · No real payments are taken.</p><div class="plan-status" id="pro-status" role="status" aria-live="polite">Sign in to check your membership.</div></div>
-<div class="plan-card max"><h3>Code With Aura Max 🚀</h3><div class="plan-price">A$0.50 <span class="small">/ week</span></div><ul><li>Everything in Pro</li><li>10 new AI-generated lessons each day</li><li>Gemini Helium lesson creator and code reviewer</li><li>Find mistakes, understand why and get corrected code</li><li>Quarterly and lifetime options available</li></ul><button class="primary" type="button" data-max-buy="weekly" onclick="startMaxCheckout('weekly')">Choose weekly · A$0.50</button><button type="button" data-max-buy="quarterly" onclick="startMaxCheckout('quarterly')">Every 3 months · A$10</button><button type="button" data-max-buy="lifetime" onclick="startMaxCheckout('lifetime')">Lifetime · A$30</button><p class="small">TEST MODE ONLY · No real payments are taken.</p><div class="plan-status" id="max-plan-status" role="status" aria-live="polite">Sign in to choose Max.</div></div>
+<div class="plan-card max"><h3>Code With Aura Max 🚀</h3><div class="plan-price">A$0.50 <span class="small">/ week</span></div><ul><li>Everything in Pro</li><li>10 new AI-generated lessons each day</li><li>Gemini Helium lesson creator and code reviewer</li><li>Find mistakes, understand why and get corrected code</li><li>Quarterly and lifetime options available</li></ul><button class="primary" type="button" data-max-buy="weekly" onclick="startMaxCheckout('weekly')">Choose weekly · A$0.50</button><button type="button" data-max-buy="quarterly" onclick="startMaxCheckout('quarterly')">Every 3 months · A$10</button><button type="button" data-max-buy="lifetime" onclick="startMaxCheckout('lifetime')">Lifetime · A$30</button><button type="button" id="max-manage" hidden>Manage Max billing</button><p class="small">TEST MODE ONLY · No real payments are taken.</p><div class="plan-status" id="max-plan-status" role="status" aria-live="polite">Sign in to choose Max.</div></div>
 </section>
 <section class="pro-studio" aria-labelledby="pro-studio-title">
   <div class="pro-studio-heading"><div><p class="eyebrow">EXCLUSIVE MEMBER AREA</p><h2 id="pro-studio-title">✨ Code With Aura · Pro Project Studio</h2><p class="small">Build real projects with guided milestones, practical skills and a portfolio-ready result.</p></div><span class="pro-tag">PRO</span></div>
@@ -390,13 +390,13 @@ document.addEventListener("change",event=>{
 });
 async function refreshMaxStatus(){
  const token=getSession(),lock=$("#max-studio-lock"),content=$("#max-studio-content"),status=$("#max-studio-status"),planStatus=$("#max-plan-status");
- if(!token){if(lock)lock.hidden=false;if(content)content.hidden=true;if(status)status.textContent="Sign in and choose a Max plan to unlock the studio.";if(planStatus)planStatus.textContent="Sign in to choose Max.";return;}
+ if(!token){if(lock)lock.hidden=false;if(content)content.hidden=true;if(status)status.textContent="Sign in and choose a Max plan to unlock the studio.";if(planStatus)planStatus.textContent="Sign in to choose Max.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=false);const manage=$("#max-manage");if(manage)manage.hidden=true;return;}
  try{
   const r=await fetch(BILLING_API+"/max/status",{headers:{Authorization:"Bearer "+token}});
   const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check Max membership.");
   const active=!!d.active;if(lock)lock.hidden=active;if(content)content.hidden=!active;
-  if(active){const label=d.plan==="lifetime"?"Lifetime Max access active":d.plan==="weekly"?"Max weekly membership active":"Max quarterly membership active";if(status)status.textContent=label+" · "+(Number(d.lessons_remaining??10))+" of 10 new lessons left today";if(planStatus)planStatus.textContent=label+" · Gemini Helium is ready.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=true);}
-  else{if(status)status.textContent="No active Max membership. Choose weekly, quarterly or lifetime below.";if(planStatus)planStatus.textContent="Choose a Max plan to unlock the AI Lesson Studio.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=false);}
+  if(active){const label=d.plan==="lifetime"?"Lifetime Max access active":d.plan==="weekly"?"Max weekly membership active":"Max quarterly membership active";if(status)status.textContent=label+" · "+(Number(d.lessons_remaining??10))+" of 10 new lessons left today";if(planStatus)planStatus.textContent=label+" · Gemini Helium is ready.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=true);const manage=$("#max-manage");if(manage)manage.hidden=d.plan==="lifetime";}
+  else{if(status)status.textContent="No active Max membership. Choose weekly, quarterly or lifetime below.";if(planStatus)planStatus.textContent="Choose a Max plan to unlock the AI Lesson Studio.";document.querySelectorAll("[data-max-buy]").forEach(b=>b.hidden=false);const manage=$("#max-manage");if(manage)manage.hidden=true;}
  }catch(e){if(lock)lock.hidden=false;if(content)content.hidden=true;if(status)status.textContent=e.message;if(planStatus)planStatus.textContent=e.message;}
 }
 async function startMaxCheckout(plan){
@@ -412,6 +412,12 @@ async function startMaxCheckout(plan){
   window.location.assign(d.url);
  }catch(e){if(status)status.textContent="Checkout couldn't start: "+e.message;buttons.forEach(b=>b.disabled=false);}
 }
+$("#max-manage")?.addEventListener("click",async()=>{
+ const token=getSession(),status=$("#max-plan-status");if(!token){openAuth();return;}
+ const button=$("#max-manage");button.disabled=true;if(status)status.textContent="Opening secure Max billing management…";
+ try{const r=await fetch(BILLING_API+"/billing/portal",{method:"POST",headers:{Authorization:"Bearer "+token}});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not open billing management.");location.href=d.url;}
+ catch(e){if(status)status.textContent=e.message||"Could not open billing management.";button.disabled=false;}
+});
 async function handleMaxReturn(){
  const params=new URLSearchParams(location.search),sessionId=params.get("session_id");
  if(params.get("max")==="cancel"){const status=$("#max-plan-status");if(status)status.textContent="Checkout cancelled. You have not been charged.";history.replaceState({},document.title,location.pathname+location.hash);return;}
