@@ -36,7 +36,16 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 .plan-card ul{padding-left:20px;color:var(--muted);line-height:1.7}
 .plan-status{min-height:22px;color:var(--muted);font-size:13px;margin-top:10px}
 .plan-card button{margin:5px 6px 0 0}
-.pro-studio{margin:24px 0;padding:20px;border:1px solid #6d5bd0;border-radius:18px;background:linear-gradient(145deg,#111d34,#211b3c)}.pro-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pro-studio h2{margin:0 0 8px}.pro-tag{padding:6px 11px;border:1px solid #b9a8ff;border-radius:999px;color:#d9ceff;font-size:12px;font-weight:800;letter-spacing:1px}.pro-lock{margin-top:14px;padding:18px;border:1px dashed #8b7bd2;border-radius:14px;background:#11182b}.pro-lock h3{margin-top:0}.pro-unlocked{color:#8de7bf}.pro-unlocked span{font-weight:800}.pro-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}.pro-project{padding:16px;border:1px solid #59638b;border-radius:14px;background:#10182b}.pro-project h3{margin:4px 0 8px}.pro-project details{margin-top:12px}.pro-project summary{cursor:pointer;color:#cfc4ff;font-weight:700}.pro-project ol{padding-left:20px;line-height:1.6}.pro-checklist{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #394663}.pro-checklist label{display:flex;gap:8px;align-items:flex-start}.pro-checklist input{margin-top:4px}#pro-studio-content[hidden]{display:none!important}@media(max-width:600px){.pro-studio{padding:15px}.pro-studio-heading{flex-direction:column}}
+.pro-studio{margin:24px 0;padding:20px;border:1px solid #6d5bd0;border-radius:18px;background:linear-gradient(145deg,#111d34,#211b3c)}.pro-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pro-studio h2{margin:0 0 8px}.pro-tag{padding:6px 11px;border:1px solid #b9a8ff;border-radius:999px;color:#d9ceff;font-size:12px;font-weight:800;letter-spacing:1px}.pro-lock{margin-top:14px;padding:18px;border:1px dashed #8b7bd2;border-radius:14px;background:#11182b}.pro-lock h3{margin-top:0}.pro-unlocked{color:#8de7bf}.pro-unlocked span{font-weight:800}.pro-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}.pro-project{padding:16px;border:1px solid #59638b;border-radius:14px;background:#10182b}.pro-project h3{margin:4px 0 8px}.pro-project details{margin-top:12px}.pro-project summary{cursor:pointer;color:#cfc4ff;font-weight:700}.pro-project ol{padding-left:20px;line-height:1.6}.pro-checklist{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #394663}.pro-checklist label{display:flex;gap:8px;align-items:flex-start}.pro-checklist input{margin-top:4px}
+.pro-runner{margin-top:18px;padding:16px;border:1px solid #7163b4;border-radius:16px;background:#0c1326}
+.pro-runner-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pro-runner h3{margin:0 0 6px}
+.pro-project-launchers{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pro-project-launchers button{font-size:12px}
+.pro-code-editor{display:block;width:100%;min-height:240px;margin-top:7px;padding:14px;border:1px solid #56648a;border-radius:12px;background:#080e1c;color:#e8edff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;tab-size:2}
+.pro-preview{display:block;width:100%;height:340px;margin-top:10px;border:1px solid #56648a;border-radius:12px;background:white}
+.pro-runner .actions{margin-top:10px}
+#pro-studio-content[hidden]{display:none!important}@media(max-width:600px){.pro-studio{padding:15px}.pro-studio-heading{flex-direction:column}}
 /* Code With Aura exclusive member screen */
 #aura-back-free{display:none;position:fixed;top:10px;left:10px;z-index:1100;padding:7px 11px;border-radius:999px;background:#17152b;border:1px solid #b9a8ff;color:#f0eaff;font-size:12px;font-weight:700;box-shadow:0 5px 20px #0008}
 #aura-view-open[hidden]{display:none!important}
@@ -90,17 +99,30 @@ body.aura-pro-screen footer{color:#aaa0d2}
   <div id="pro-studio-content" hidden>
     <p class="pro-unlocked" id="pro-studio-welcome"> <span>✓ Pro access active</span> · Your project workspace is unlocked.</p>
     <div class="pro-project-grid">
-      <article class="pro-project"><p class="eyebrow">PROJECT 01 · INTERMEDIATE</p><h3>🗂️ Smart Task Manager</h3><p>Build a task app with add, edit, complete, delete, filters and saved data.</p><details><summary>Open project brief and milestones</summary><ol><li>Sketch the app layout and task card.</li><li>Create the HTML form and accessible labels.</li><li>Style a responsive dashboard with CSS Grid.</li><li>Use JavaScript objects and arrays to manage tasks.</li><li>Add create, edit, complete and delete actions.</li><li>Save tasks with localStorage and test refresh behaviour.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="tasks-1"> Plan the layout</label><label><input type="checkbox" data-pro-task="tasks-2"> Build the interface</label><label><input type="checkbox" data-pro-task="tasks-3"> Add task interactions</label><label><input type="checkbox" data-pro-task="tasks-4"> Save and test the data</label></div></details></article>
-      <article class="pro-project"><p class="eyebrow">PROJECT 02 · ADVANCED</p><h3>🌦️ Live Weather Dashboard</h3><p>Practise APIs, asynchronous JavaScript, loading states and error handling.</p><details><summary>Open project brief and milestones</summary><ol><li>Design a clear weather dashboard for mobile and desktop.</li><li>Build a city search form and validate input.</li><li>Use fetch and async/await to request weather data from a suitable API.</li><li>Show loading, success, empty and error states.</li><li>Render current conditions and a multi-day forecast.</li><li>Test invalid cities, network failures and keyboard navigation.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="weather-1"> Design the dashboard</label><label><input type="checkbox" data-pro-task="weather-2"> Connect the API</label><label><input type="checkbox" data-pro-task="weather-3"> Add loading and error states</label><label><input type="checkbox" data-pro-task="weather-4"> Test accessibility and edge cases</label></div></details></article>
-      <article class="pro-project"><p class="eyebrow">PROJECT 03 · PORTFOLIO</p><h3>🚀 Professional Portfolio</h3><p>Create a polished personal site to showcase projects, skills and your development journey.</p><details><summary>Open project brief and milestones</summary><ol><li>Plan the audience, sections and visual direction.</li><li>Build semantic sections for introduction, skills and projects.</li><li>Create responsive layouts with Grid and Flexbox.</li><li>Add accessible navigation and meaningful project links.</li><li>Optimise images, metadata and page performance.</li><li>Publish the site and write a short case study for each project.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="portfolio-1"> Plan the content</label><label><input type="checkbox" data-pro-task="portfolio-2"> Build responsive pages</label><label><input type="checkbox" data-pro-task="portfolio-3"> Add project case studies</label><label><input type="checkbox" data-pro-task="portfolio-4"> Publish and review</label></div></details></article>
+      <article class="pro-project"><p class="eyebrow">PROJECT 01 · INTERMEDIATE</p><h3>🗂️ Smart Task Manager</h3><p>Build a task app with add, edit, complete, delete, filters and saved data.</p><button type="button" data-pro-open="tasks">▶ Open &amp; run this project</button><details><summary>Open project brief and milestones</summary><ol><li>Sketch the app layout and task card.</li><li>Create the HTML form and accessible labels.</li><li>Style a responsive dashboard with CSS Grid.</li><li>Use JavaScript objects and arrays to manage tasks.</li><li>Add create, edit, complete and delete actions.</li><li>Save tasks with localStorage and test refresh behaviour.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="tasks-1"> Plan the layout</label><label><input type="checkbox" data-pro-task="tasks-2"> Build the interface</label><label><input type="checkbox" data-pro-task="tasks-3"> Add task interactions</label><label><input type="checkbox" data-pro-task="tasks-4"> Save and test the data</label></div></details></article>
+      <article class="pro-project"><p class="eyebrow">PROJECT 02 · ADVANCED</p><h3>🌦️ Live Weather Dashboard</h3><p>Practise APIs, asynchronous JavaScript, loading states and error handling.</p><button type="button" data-pro-open="weather">▶ Open &amp; run this project</button><details><summary>Open project brief and milestones</summary><ol><li>Design a clear weather dashboard for mobile and desktop.</li><li>Build a city search form and validate input.</li><li>Use fetch and async/await to request weather data from a suitable API.</li><li>Show loading, success, empty and error states.</li><li>Render current conditions and a multi-day forecast.</li><li>Test invalid cities, network failures and keyboard navigation.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="weather-1"> Design the dashboard</label><label><input type="checkbox" data-pro-task="weather-2"> Connect the API</label><label><input type="checkbox" data-pro-task="weather-3"> Add loading and error states</label><label><input type="checkbox" data-pro-task="weather-4"> Test accessibility and edge cases</label></div></details></article>
+      <article class="pro-project"><p class="eyebrow">PROJECT 03 · PORTFOLIO</p><h3>🚀 Professional Portfolio</h3><p>Create a polished personal site to showcase projects, skills and your development journey.</p><button type="button" data-pro-open="portfolio">▶ Open &amp; run this project</button><details><summary>Open project brief and milestones</summary><ol><li>Plan the audience, sections and visual direction.</li><li>Build semantic sections for introduction, skills and projects.</li><li>Create responsive layouts with Grid and Flexbox.</li><li>Add accessible navigation and meaningful project links.</li><li>Optimise images, metadata and page performance.</li><li>Publish the site and write a short case study for each project.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="portfolio-1"> Plan the content</label><label><input type="checkbox" data-pro-task="portfolio-2"> Build responsive pages</label><label><input type="checkbox" data-pro-task="portfolio-3"> Add project case studies</label><label><input type="checkbox" data-pro-task="portfolio-4"> Publish and review</label></div></details></article>
     </div>
+    <section class="pro-runner" aria-labelledby="pro-runner-title">
+      <div class="pro-runner-head"><div><p class="eyebrow">LIVE CODING WORKSPACE</p><h3 id="pro-runner-title">🧪 Pro Project Runner</h3><p class="small">Open a project, edit its code, then run it in the safe preview below.</p></div><span class="pro-tag">RUN · TEST · FIX</span></div>
+      <div class="pro-project-launchers">
+        <button type="button" data-pro-open="tasks">▶ Open &amp; run Task Manager</button>
+        <button type="button" data-pro-open="weather">▶ Open &amp; run Weather Dashboard</button>
+        <button type="button" data-pro-open="portfolio">▶ Open &amp; run Portfolio</button>
+      </div>
+      <label class="small" for="pro-project-code">Project code editor</label>
+      <textarea id="pro-project-code" class="pro-code-editor" spellcheck="false" aria-label="Pro project code editor"></textarea>
+      <div class="actions"><button class="primary" id="pro-project-run" type="button">▶ Run project</button><button id="pro-project-reset" type="button">Reset project</button><button id="pro-project-copy" type="button">Copy code</button></div>
+      <p class="small" id="pro-runner-status" role="status" aria-live="polite">Choose one of the three projects to load its starter code.</p>
+      <iframe class="preview pro-preview" id="pro-project-preview" title="Pro project live preview" sandbox="allow-scripts"></iframe>
+    </section>
     <p class="small" id="pro-project-progress" aria-live="polite">0 of 12 project milestones completed.</p>
   </div>
 </section>
 <section class="tutor" aria-labelledby="tutor-title"><h3 id="tutor-title"><img class="gemini-mark" id="tutor-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> <span id="tutor-brand-name">Gemini 3.8 Flash</span> — your coding tutor</h3><p>Ask a question about coding, lessons, or a project. Your message is sent securely to the academy's AI tutor.</p><textarea id="tutor-question" placeholder="For example: Explain JavaScript loops with a simple example…"></textarea><div class="tutor-actions"><button class="primary" id="tutor-ask">Ask the tutor</button><span class="small" id="tutor-status" aria-live="polite">Gemma is first choice; backup models are used only if needed.</span></div><div class="fallback-notice" id="tutor-transparency" role="status" aria-live="polite"></div><div class="tutor-debug" id="tutor-debug" role="status" aria-live="polite"><strong>TUTOR DIAGNOSTICS</strong><br>Waiting for your next question. After you ask, this box will show the requested model, actual model, fallback status, build, and request ID.</div><div class="tutor-answer" id="tutor-answer" aria-live="polite">Your tutor's answer will appear here.</div></section>
 <div class="layout"><aside class="side"><h3>Academy curriculum</h3><input class="search" id="search" placeholder="Search lessons or topics…"><div class="filters" id="filters"></div><div id="lessonlist"></div><p class="small">Your progress is saved on this device.</p></aside>
 <main class="maincard" id="lesson"></main></div>
-<footer>Code with Gemini · Version 1.017 · A learning project for curious minds everywhere.</footer></div>
+<footer>Code with Gemini · Version 1.018 · A learning project for curious minds everywhere.</footer></div>
 <script>
 const lessons = [
 {track:"1 · Web foundations",title:"How the web works",level:"Beginner",mins:12,goals:["Explain browser, server, URL and HTTP at a high level.","Understand that HTML, CSS and JavaScript have different jobs."],body:`<p>A website is a collection of files and services that your browser can request and display. The browser asks a server for resources using HTTP or HTTPS. The server sends files such as HTML, CSS, JavaScript, images and fonts.</p><h3>The three core technologies</h3><ul><li><b>HTML</b> describes structure and meaning: headings, paragraphs, links, forms.</li><li><b>CSS</b> controls presentation: layout, colour, spacing and responsive design.</li><li><b>JavaScript</b> adds behaviour: responding to clicks, validating forms and updating content.</li></ul><div class="callout">Think of a house: HTML is the frame and rooms, CSS is the paint and furniture, and JavaScript is the electricity and moving parts.</div><h3>What happens when you visit a page?</h3><ol><li>You enter a URL.</li><li>The browser finds the server's address.</li><li>It requests the page.</li><li>The browser reads HTML, loads linked resources and builds the page you see.</li></ol>`,code:`<!-- HTML gives a page its structure -->\n<h1>Hello, web!</h1>\n<p>This paragraph is content.</p>\n<button onclick="alert('JavaScript is working!')">Test me</button>`,quiz:["Which technology is mainly responsible for page structure?","HTML","CSS","JavaScript",0,"HTML describes the structure and meaning of page content."]},
@@ -157,31 +179,53 @@ $("#prev").onclick=()=>showLesson(i-1);$("#next").onclick=()=>showLesson(i+1);
 $("#run").onclick=runCode;$("#reset").onclick=()=>{$("#code").value=l.code;runCode();};$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#code").value);$("#copy").textContent="Copied!";}catch(e){$("#copy").textContent="Select and copy";}};
 runCode();
 }
-function runCode(){
-  const code=$("#code").value;
-  const frame=$("#preview");
-  const lesson=lessons[current];
-  const note=$("#runner-note");
-  const studyOnly=lesson.track.startsWith("5 ·") || /PSEUDOCODE/i.test(code);
-  if(studyOnly){
-    note.textContent="This lesson uses Python or pseudocode, which this browser-only runner cannot execute. Use the example to study the logic.";
-    frame.srcdoc="<!doctype html><html><body style='font:16px system-ui;padding:16px;color:#182235'><h3>Study example</h3><p>This example is not browser JavaScript. Read it, edit it, and compare your solution with the lesson explanation.</p></body></html>";
-    return;
+function buildPreviewDocument(code,mode){
+ const diagnostics=`<script>
+ (function(){
+  function report(kind,message){
+   var panel=document.getElementById("__run_diagnostics");
+   if(!panel){panel=document.createElement("div");panel.id="__run_diagnostics";panel.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:34%;overflow:auto;background:#101827;color:#eaf0ff;padding:9px 12px;font:12px/1.4 ui-monospace,monospace;z-index:2147483647;border-top:2px solid #64748b;white-space:pre-wrap";
+    var label=document.createElement("b");label.textContent="RUN OUTPUT";panel.appendChild(label);document.body.appendChild(panel);}
+   var line=document.createElement("div");line.textContent=kind+": "+message;line.style.color=kind==="ERROR"?"#ff9b9b":"#a7e7c1";panel.appendChild(line);
   }
-  note.textContent="Edit this example and press Run. HTML, CSS and JavaScript run in the isolated preview.";
-  const looksHtml=/<(?:!doctype|html|head|body|h[1-6]|p|div|section|main|button|a|form|ul|ol|li|img|header|footer)\b/i.test(code);
-  const isCss=lesson.track.startsWith("2 ·");
-  let source;
-  if(looksHtml){
-    source=code;
-  } else if(isCss){
-    source=`<!doctype html><html><head><meta charset="utf-8"><style>body{font:16px system-ui;padding:16px;color:#182235}button{padding:8px 12px}${code}</style></head><body><h1>CSS preview</h1><p>Your CSS is applied to this sample page.</p><div class="card">Sample card</div><button>Sample button</button></body></html>`;
-  } else {
-    const safeCode=code.replace(/<\/script/gi,"<\\/script");
-    source=`<!doctype html><html><head><meta charset="utf-8"><style>body{font:16px system-ui;padding:16px;color:#182235}button{padding:8px 12px}.highlight{background:#fff3a6}</style></head><body><h1>JavaScript preview</h1><p>Try changing this text with your code.</p><button>Test button</button><div id="output"></div><script>const output=document.querySelector('#output');const originalLog=console.log.bind(console);console.log=(...args)=>{const row=document.createElement('p');row.textContent=args.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ');output.appendChild(row);originalLog(...args)};<\/script><script>${safeCode}<\/script></body></html>`;
-  }
-  frame.srcdoc=source;
+  var oldLog=console.log.bind(console);
+  console.log=function(){var msg=Array.prototype.map.call(arguments,function(v){try{return typeof v==="object"?JSON.stringify(v):String(v)}catch(e){return String(v)}}).join(" ");report("LOG",msg);oldLog.apply(console,arguments)};
+  var oldError=console.error.bind(console);
+  console.error=function(){var msg=Array.prototype.map.call(arguments,function(v){return String(v)}).join(" ");report("ERROR",msg);oldError.apply(console,arguments)};
+  window.addEventListener("error",function(e){report("ERROR",(e.message||"Script error")+(e.lineno?" (line "+e.lineno+")":""))});
+  window.addEventListener("unhandledrejection",function(e){report("ERROR","Unhandled promise rejection: "+String(e.reason))});
+ })();
+ <\/script>`;
+ if(mode==="css"){
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;padding:18px;color:#182235}button{padding:8px 12px}.card{padding:16px;border:1px solid #ccd3df;border-radius:12px;margin:12px 0}${code}</style></head><body><h1>CSS live preview</h1><p>Your CSS is applied to this sample page.</p><div class="card">Sample card</div><button>Sample button</button>${diagnostics}</body></html>`;
+ }
+ const hasFullDocument=/<!doctype|<html[\\s>]/i.test(code);
+ const hasHtmlTags=/<\\/?[a-z][a-z0-9:-]*(?:\\s[^<>]*?)?\\s*\\/?s*>/i.test(code);
+ let documentText;
+ if(hasFullDocument)documentText=code;
+ else if(hasHtmlTags)documentText=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;padding:18px;color:#182235}button{padding:8px 12px}</style></head><body>${code}</body></html>`;
+ else{
+  const safeCode=code.replace(/<\\/script/gi,"<\\\\/script");
+  documentText=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px system-ui;padding:18px;color:#182235}button{padding:8px 12px}.highlight{background:#fff3a6}</style></head><body><h1>JavaScript live preview</h1><p>Edit the code and run it again to see your changes.</p><button id="sample-button">Test button</button><div id="output"></div><script>${safeCode}<\\/script></body></html>`;
+ }
+ if(/<\\/body>/i.test(documentText))return documentText.replace(/<\\/body>/i,diagnostics+"</body>");
+ return documentText.replace(/<\\/html>/i,diagnostics+"</html>");
 }
+function runCode(){
+ const code=$("#code").value,frame=$("#preview"),lesson=lessons[current],note=$("#runner-note");
+ if(!code.trim()){note.textContent="Add some code first, then press Run.";return;}
+ const studyOnly=lesson.track.startsWith("5 ·")||/^\\s*(?:def\\s+\\w+|import\\s+\\w+|from\\s+\\w+\\s+import|print\\s*\\()/m.test(code);
+ if(studyOnly){
+  note.textContent="This is Python or pseudocode. The browser preview runs HTML, CSS and JavaScript; this lesson's example is shown for study instead of pretending Python ran.";
+  frame.srcdoc="<!doctype html><html><body style='font:16px system-ui;padding:18px;color:#182235'><h3>Study example — not executed</h3><p>This browser runner cannot execute Python. Use the code to study the logic, or try the JavaScript version in a web lesson.</p><pre></pre></body></html>";
+  frame.onload=()=>{try{frame.contentDocument.querySelector("pre").textContent=code;}catch(e){}};
+  return;
+ }
+ note.textContent="Running in an isolated preview. Console messages and JavaScript errors will appear inside the preview.";
+ const isCss=lesson.track.startsWith("2 ·")&&!/<!doctype|<html[\\s>]/i.test(code);
+ frame.srcdoc=buildPreviewDocument(code,isCss?"css":"auto");
+}
+
 function speakLessonText(text,statusSelector){
  const status=statusSelector?$(statusSelector):null;
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
@@ -393,6 +437,37 @@ async function handleProReturn(){
  try{const r=await fetch(BILLING_API+"/billing/refresh",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({session_id:sessionId})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not confirm checkout.");proStatus.textContent="Your Stripe checkout is confirmed. Updating membership…";history.replaceState({},document.title,location.pathname+location.hash);await refreshProStatus();}
  catch(e){proStatus.textContent=e.message||"Checkout confirmation is still pending. Refresh shortly.";}
 }
+
+
+const proProjectTemplates={
+ tasks:`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Task Manager</title><style>body{font:16px system-ui;background:#f3f5fb;color:#182235;padding:24px;max-width:680px;margin:auto}h1{color:#45358b}.row{display:flex;gap:8px}input{flex:1;padding:12px;border:1px solid #cbd2e2;border-radius:9px}button{padding:10px 14px;border:0;border-radius:9px;background:#5b4acb;color:white;cursor:pointer}.task{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;background:white;border-radius:10px}.task span{flex:1}.done{text-decoration:line-through;color:#78839a}</style></head><body><h1>🗂️ Smart Task Manager</h1><p>Add a task, complete it, or remove it. Tasks are saved in this preview.</p><form id="form" class="row"><input id="new-task" placeholder="What needs doing?" required><button>Add task</button></form><div id="tasks"></div><script>var items=JSON.parse(localStorage.getItem("pro_tasks_demo")||"[]");function draw(){var box=document.getElementById("tasks");box.innerHTML="";items.forEach(function(item,i){var row=document.createElement("div");row.className="task";var check=document.createElement("input");check.type="checkbox";check.checked=item.done;check.onchange=function(){items[i].done=check.checked;save()};var label=document.createElement("span");label.textContent=item.text;if(item.done)label.className="done";var del=document.createElement("button");del.textContent="Delete";del.onclick=function(){items.splice(i,1);save()};row.append(check,label,del);box.appendChild(row)})}function save(){localStorage.setItem("pro_tasks_demo",JSON.stringify(items));draw()}document.getElementById("form").onsubmit=function(e){e.preventDefault();var field=document.getElementById("new-task");items.push({text:field.value,done:false});field.value="";save()};draw();<\\/script></body></html>`,
+ weather:`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weather Dashboard</title><style>body{font:16px system-ui;background:#eaf3ff;color:#17324d;padding:28px;max-width:650px;margin:auto}.card{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 30px #16395b18}form{display:flex;gap:8px}input{flex:1;min-width:0;padding:12px;border:1px solid #b9cde2;border-radius:9px}button{padding:10px 14px;border:0;border-radius:9px;background:#1876bd;color:white}#result{margin-top:18px;font-size:18px}</style></head><body><h1>🌦️ Live Weather Dashboard</h1><div class="card"><p>Try Melbourne, Sydney, Brisbane or Perth. This starter uses demo data so it runs without an API key.</p><form id="search"><input id="city" value="Melbourne" aria-label="City"><button>Check weather</button></form><div id="result" aria-live="polite"></div></div><script>var demo={melbourne:["☁️","18°C","Cloudy"],sydney:["☀️","24°C","Sunny"],brisbane:["🌤️","27°C","Partly cloudy"],perth:["☀️","29°C","Sunny"]};function show(city){var d=demo[city.toLowerCase().trim()];document.getElementById("result").textContent=d?d[0]+" "+city+" · "+d[1]+" · "+d[2]:"No demo forecast for that city. Try Melbourne, Sydney, Brisbane or Perth."}document.getElementById("search").onsubmit=function(e){e.preventDefault();show(document.getElementById("city").value)};show("Melbourne");<\\/script></body></html>`,
+ portfolio:`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Portfolio</title><style>*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#101827;color:#edf2ff}.wrap{max-width:850px;margin:auto;padding:42px 22px}.hero{padding:36px;border-radius:22px;background:linear-gradient(135deg,#5845b8,#157b9d)}.tag{display:inline-block;padding:6px 10px;border:1px solid #ffffff88;border-radius:99px}h1{font-size:clamp(34px,7vw,58px);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}.card{padding:18px;border:1px solid #39465e;border-radius:14px;background:#1a2639}a{color:#91e4ff}</style></head><body><main class="wrap"><section class="hero"><span class="tag">WEB DEVELOPER IN TRAINING</span><h1>Hello, I'm Alex.</h1><p>I turn ideas into useful, friendly web experiences.</p><a href="#projects">Explore my projects ↓</a></section><h2 id="projects">Featured projects</h2><section class="grid"><article class="card"><h3>Task Manager</h3><p>A simple app that helps people organise their day.</p></article><article class="card"><h3>Weather Dashboard</h3><p>A responsive dashboard with clear weather information.</p></article><article class="card"><h3>My Learning Journey</h3><p>Building skills one project at a time.</p></article></section></main></body></html>`
+};
+let activeProProject=null;
+function loadProProject(id,runNow){
+ if(!proAccess){$("#pro-runner-status").textContent="This workspace is available to Pro members. Sign in and activate Pro to use it.";return;}
+ const code=proProjectTemplates[id];if(!code)return;
+ activeProProject=id;$("#pro-project-code").value=code;
+ $("#pro-runner-title").textContent="🧪 Pro Project Runner · "+({tasks:"Smart Task Manager",weather:"Weather Dashboard",portfolio:"Professional Portfolio"}[id]);
+ $("#pro-runner-status").textContent="Loaded "+({tasks:"Smart Task Manager",weather:"Weather Dashboard",portfolio:"Professional Portfolio"}[id])+". Edit the code and press Run project.";
+ if(runNow)runProProject();
+ document.querySelector("#pro-runner").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function runProProject(){
+ if(!proAccess){$("#pro-runner-status").textContent="Pro access is required to run these projects.";return;}
+ const code=$("#pro-project-code").value;
+ if(!code.trim()){$("#pro-runner-status").textContent="Add some code first.";return;}
+ $("#pro-runner-status").textContent="Running your project in the isolated preview. Errors and console output appear inside the preview.";
+ $("#pro-project-preview").srcdoc=buildPreviewDocument(code,"auto");
+}
+document.addEventListener("click",function(event){
+ const launcher=event.target.closest("[data-pro-open]");
+ if(launcher){loadProProject(launcher.dataset.proOpen,true);return;}
+});
+$("#pro-project-run").addEventListener("click",runProProject);
+$("#pro-project-reset").addEventListener("click",function(){if(activeProProject)loadProProject(activeProProject,false);});
+$("#pro-project-copy").addEventListener("click",async function(){try{await navigator.clipboard.writeText($("#pro-project-code").value);this.textContent="Copied!";}catch(e){this.textContent="Select and copy";}});
 
 updateProProjectProgress();refreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
 
