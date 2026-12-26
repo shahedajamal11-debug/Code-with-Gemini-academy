@@ -172,6 +172,7 @@ function speakLessonText(text,statusSelector){
 }
 async function runLessonTeacher(mode){
  const lesson=lessons[current],status=$("#lesson-teacher-status"),answer=$("#lesson-teacher-answer");
+ if(!proAccess){status.textContent="Code With Aura Pro feature · activate Pro to unlock the Google Gemini lesson coach.";answer.textContent="Your Pro tutor can teach this lesson step by step, answer follow-up questions and help you understand your code. Start the 30-day Pro trial to unlock it.";return;}
  const askButton=$("#lesson-ask"),teachButton=$("#lesson-teach");
  const question=$("#lesson-question").value.trim();
  if(mode==="ask"&&!question){status.textContent="Type a question first.";return;}
@@ -183,12 +184,12 @@ async function runLessonTeacher(mode){
   :"Answer the student's question using the current lesson. Explain the reasoning step by step, define unfamiliar terms, and include a small example when useful. Be encouraging and do not simply give a one-line answer.";
  const message="You are the academy's expert coding teacher. "+instruction+"\n\nCURRENT LESSON: "+lesson.title+"\nLEVEL: "+lesson.level+"\nLEARNING GOALS: "+lesson.goals.join("; ")+"\nLESSON CONTENT: "+lessonText+"\nEXAMPLE CODE:\n"+lesson.code+"\n\nSTUDENT REQUEST: "+(mode==="teach"?"Please teach me this lesson from the beginning.":question);
  try{
-  const response=await fetch("https://code-with-gemini-ai.shaheda-jamal11.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});
+  const token=getSession();if(!token)throw new Error("Please sign in to use the Code With Aura Pro tutor.");const response=await fetch("https://code-with-gemini-ai.shaheda-jamal11.workers.dev/pro/tutor",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message})});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||"Your teacher could not answer right now.");
   answer.textContent=data.reply||data.answer||"No explanation was returned.";
   setTutorLogo(data.actual_model||data.model||"google/gemma-4-31b-it:free");
-  status.textContent="Taught by "+(data.actual_model||data.model||"the AI tutor")+(data.used_fallback?" (backup model used).":" · ready to help.");
+  status.textContent="Code With Aura · answered directly by "+(data.model||"Google Gemini")+". No model fallback is used.";
  }catch(error){answer.textContent=error.message;status.textContent="The lesson teacher could not connect. Please try again.";}
  finally{askButton.disabled=false;teachButton.disabled=false;}
 }
