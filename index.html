@@ -36,7 +36,7 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 .plan-card ul{padding-left:20px;color:var(--muted);line-height:1.7}
 .plan-status{min-height:22px;color:var(--muted);font-size:13px;margin-top:10px}
 .plan-card button{margin:5px 6px 0 0}
-</style></head>
+.pro-studio{margin:24px 0;padding:20px;border:1px solid #6d5bd0;border-radius:18px;background:linear-gradient(145deg,#111d34,#211b3c)}.pro-studio-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.pro-studio h2{margin:0 0 8px}.pro-tag{padding:6px 11px;border:1px solid #b9a8ff;border-radius:999px;color:#d9ceff;font-size:12px;font-weight:800;letter-spacing:1px}.pro-lock{margin-top:14px;padding:18px;border:1px dashed #8b7bd2;border-radius:14px;background:#11182b}.pro-lock h3{margin-top:0}.pro-unlocked{color:#8de7bf}.pro-unlocked span{font-weight:800}.pro-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}.pro-project{padding:16px;border:1px solid #59638b;border-radius:14px;background:#10182b}.pro-project h3{margin:4px 0 8px}.pro-project details{margin-top:12px}.pro-project summary{cursor:pointer;color:#cfc4ff;font-weight:700}.pro-project ol{padding-left:20px;line-height:1.6}.pro-checklist{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #394663}.pro-checklist label{display:flex;gap:8px;align-items:flex-start}.pro-checklist input{margin-top:4px}#pro-studio-content[hidden]{display:none!important}@media(max-width:600px){.pro-studio{padding:15px}.pro-studio-heading{flex-direction:column}}</style></head>
 <body>
 <header><div class="brand"><div><h1><img class="gemini-mark" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> CODE WITH GEMINI</h1><p>Learn · Code · Build · Grow</p></div></div><div class="auth-row"><span class="auth-user" id="auth-user" aria-live="polite">Not signed in</span><button class="primary auth-button" id="auth-open" type="button" onclick="openAuth()">Sign in</button></div></header>
 <div class="auth-panel" id="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -53,10 +53,28 @@ pre{white-space:pre-wrap;overflow:auto;background:#080e1a;border:1px solid #2637
 <div class="plan-card"><h3>Free</h3><div class="plan-price">A$0 <span class="small">/ forever</span></div><ul><li>Access to the free curriculum</li><li>Save lesson progress</li><li>Practise coding in your browser</li></ul><span class="small">Your free access stays available.</span></div>
 <div class="plan-card pro"><h3>Code With Aura</h3><div class="plan-price">A$2 <span class="small">/ month</span></div><ul><li>Everything in Free</li><li>30-day free trial</li><li>Card required to start; no charge during the trial</li><li>Automatically renews at A$2/month after the trial</li></ul><button class="primary" id="pro-start" type="button" onclick="startProCheckout()">Start 30-day free trial</button><button id="pro-manage" hidden>Manage billing</button><p class="small">TEST MODE ONLY · No real payments are taken.</p><div class="plan-status" id="pro-status" role="status" aria-live="polite">Sign in to check your membership.</div></div>
 </section>
+<section class="pro-studio" aria-labelledby="pro-studio-title">
+  <div class="pro-studio-heading"><div><p class="eyebrow">EXCLUSIVE MEMBER AREA</p><h2 id="pro-studio-title">✨ Code With Aura · Pro Project Studio</h2><p class="small">Build real projects with guided milestones, practical skills and a portfolio-ready result.</p></div><span class="pro-tag">PRO</span></div>
+  <div id="pro-studio-lock" class="pro-lock">
+    <h3>Unlock the Pro Project Studio</h3>
+    <p>Get access to three guided build projects, step-by-step milestones and saved project progress.</p>
+    <button class="primary" type="button" onclick="startProCheckout()">Start your 30-day free trial</button>
+    <p class="small">Already subscribed? Sign in to check your membership.</p>
+  </div>
+  <div id="pro-studio-content" hidden>
+    <p class="pro-unlocked" id="pro-studio-welcome"> <span>✓ Pro access active</span> · Your project workspace is unlocked.</p>
+    <div class="pro-project-grid">
+      <article class="pro-project"><p class="eyebrow">PROJECT 01 · INTERMEDIATE</p><h3>🗂️ Smart Task Manager</h3><p>Build a task app with add, edit, complete, delete, filters and saved data.</p><details><summary>Open project brief and milestones</summary><ol><li>Sketch the app layout and task card.</li><li>Create the HTML form and accessible labels.</li><li>Style a responsive dashboard with CSS Grid.</li><li>Use JavaScript objects and arrays to manage tasks.</li><li>Add create, edit, complete and delete actions.</li><li>Save tasks with localStorage and test refresh behaviour.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="tasks-1"> Plan the layout</label><label><input type="checkbox" data-pro-task="tasks-2"> Build the interface</label><label><input type="checkbox" data-pro-task="tasks-3"> Add task interactions</label><label><input type="checkbox" data-pro-task="tasks-4"> Save and test the data</label></div></details></article>
+      <article class="pro-project"><p class="eyebrow">PROJECT 02 · ADVANCED</p><h3>🌦️ Live Weather Dashboard</h3><p>Practise APIs, asynchronous JavaScript, loading states and error handling.</p><details><summary>Open project brief and milestones</summary><ol><li>Design a clear weather dashboard for mobile and desktop.</li><li>Build a city search form and validate input.</li><li>Use fetch and async/await to request weather data from a suitable API.</li><li>Show loading, success, empty and error states.</li><li>Render current conditions and a multi-day forecast.</li><li>Test invalid cities, network failures and keyboard navigation.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="weather-1"> Design the dashboard</label><label><input type="checkbox" data-pro-task="weather-2"> Connect the API</label><label><input type="checkbox" data-pro-task="weather-3"> Add loading and error states</label><label><input type="checkbox" data-pro-task="weather-4"> Test accessibility and edge cases</label></div></details></article>
+      <article class="pro-project"><p class="eyebrow">PROJECT 03 · PORTFOLIO</p><h3>🚀 Professional Portfolio</h3><p>Create a polished personal site to showcase projects, skills and your development journey.</p><details><summary>Open project brief and milestones</summary><ol><li>Plan the audience, sections and visual direction.</li><li>Build semantic sections for introduction, skills and projects.</li><li>Create responsive layouts with Grid and Flexbox.</li><li>Add accessible navigation and meaningful project links.</li><li>Optimise images, metadata and page performance.</li><li>Publish the site and write a short case study for each project.</li></ol><div class="pro-checklist"><label><input type="checkbox" data-pro-task="portfolio-1"> Plan the content</label><label><input type="checkbox" data-pro-task="portfolio-2"> Build responsive pages</label><label><input type="checkbox" data-pro-task="portfolio-3"> Add project case studies</label><label><input type="checkbox" data-pro-task="portfolio-4"> Publish and review</label></div></details></article>
+    </div>
+    <p class="small" id="pro-project-progress" aria-live="polite">0 of 12 project milestones completed.</p>
+  </div>
+</section>
 <section class="tutor" aria-labelledby="tutor-title"><h3 id="tutor-title"><img class="gemini-mark" id="tutor-logo" src="https://upload.wikimedia.org/wikipedia/commons/1/1d/Google_Gemini_icon_2025.svg" alt="Gemini logo"> <span id="tutor-brand-name">Google Gemini</span> — your coding tutor</h3><p>Ask a question about coding, lessons, or a project. Your message is sent securely to the academy's AI tutor.</p><textarea id="tutor-question" placeholder="For example: Explain JavaScript loops with a simple example…"></textarea><div class="tutor-actions"><button class="primary" id="tutor-ask">Ask the tutor</button><span class="small" id="tutor-status" aria-live="polite">Gemma is first choice; backup models are used only if needed.</span></div><div class="fallback-notice" id="tutor-transparency" role="status" aria-live="polite"></div><div class="tutor-debug" id="tutor-debug" role="status" aria-live="polite"><strong>TUTOR DIAGNOSTICS</strong><br>Waiting for your next question. After you ask, this box will show the requested model, actual model, fallback status, build, and request ID.</div><div class="tutor-answer" id="tutor-answer" aria-live="polite">Your tutor's answer will appear here.</div></section>
 <div class="layout"><aside class="side"><h3>Academy curriculum</h3><input class="search" id="search" placeholder="Search lessons or topics…"><div class="filters" id="filters"></div><div id="lessonlist"></div><p class="small">Your progress is saved on this device.</p></aside>
 <main class="maincard" id="lesson"></main></div>
-<footer>Code with Gemini · Version 1.016 · A learning project for curious minds everywhere.</footer></div>
+<footer>Code with Gemini · Version 1.017 · A learning project for curious minds everywhere.</footer></div>
 <script>
 const lessons = [
 {track:"1 · Web foundations",title:"How the web works",level:"Beginner",mins:12,goals:["Explain browser, server, URL and HTTP at a high level.","Understand that HTML, CSS and JavaScript have different jobs."],body:`<p>A website is a collection of files and services that your browser can request and display. The browser asks a server for resources using HTTP or HTTPS. The server sends files such as HTML, CSS, JavaScript, images and fonts.</p><h3>The three core technologies</h3><ul><li><b>HTML</b> describes structure and meaning: headings, paragraphs, links, forms.</li><li><b>CSS</b> controls presentation: layout, colour, spacing and responsive design.</li><li><b>JavaScript</b> adds behaviour: responding to clicks, validating forms and updating content.</li></ul><div class="callout">Think of a house: HTML is the frame and rooms, CSS is the paint and furniture, and JavaScript is the electricity and moving parts.</div><h3>What happens when you visit a page?</h3><ol><li>You enter a URL.</li><li>The browser finds the server's address.</li><li>It requests the page.</li><li>The browser reads HTML, loads linked resources and builds the page you see.</li></ol>`,code:`<!-- HTML gives a page its structure -->\n<h1>Hello, web!</h1>\n<p>This paragraph is content.</p>\n<button onclick="alert('JavaScript is working!')">Test me</button>`,quiz:["Which technology is mainly responsible for page structure?","HTML","CSS","JavaScript",0,"HTML describes the structure and meaning of page content."]},
@@ -266,15 +284,47 @@ async function handleAuthLink(){
 
 const BILLING_API = "https://code-with-gemini-ai.shaheda-jamal11.workers.dev";
 const proStart=document.querySelector("#pro-start"),proManage=document.querySelector("#pro-manage"),proStatus=document.querySelector("#pro-status");
-async function refreshProStatus(){
- const token=getSession();if(!token){proStatus.textContent="Sign in to check your membership.";proManage.hidden=true;return;}
- try{const r=await fetch(BILLING_API+"/billing/status",{headers:{Authorization:"Bearer "+token}});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check membership.");
- const s=d.subscription;if(!s||!["trialing","active","past_due"].includes(s.status)){proStatus.textContent="No active Pro subscription yet.";proManage.hidden=true;return;}
- proManage.hidden=false;let label=s.status==="trialing"?"Free trial active":s.status==="active"?"Pro membership active":"Payment needs attention";
- if(s.trial_end)label+=" · trial ends "+new Date(Number(s.trial_end)*1000).toLocaleDateString();
- proStatus.textContent=label;
- }catch(e){proStatus.textContent="Membership status could not be loaded. Please try again.";}
+let proAccess=false;
+function setProAccess(enabled){
+ proAccess=!!enabled;
+ const locked=$("#pro-studio-lock"),content=$("#pro-studio-content");
+ if(locked)locked.hidden=proAccess;
+ if(content)content.hidden=!proAccess;
+ if(proStart)proStart.hidden=proAccess;
 }
+function updateProProjectProgress(){
+ const tasks=[...document.querySelectorAll("[data-pro-task]")];
+ let saved={};try{saved=JSON.parse(localStorage.getItem("cwg_pro_projects")||"{}");}catch(e){}
+ tasks.forEach(task=>{task.checked=!!saved[task.dataset.proTask];});
+ const completed=tasks.filter(t=>t.checked).length;
+ const progress=$("#pro-project-progress");
+ if(progress)progress.textContent=completed+" of "+tasks.length+" project milestones completed.";
+}
+document.addEventListener("change",event=>{
+ const task=event.target;
+ if(!task.matches("[data-pro-task]"))return;
+ let saved={};try{saved=JSON.parse(localStorage.getItem("cwg_pro_projects")||"{}");}catch(e){}
+ saved[task.dataset.proTask]=task.checked;
+ try{localStorage.setItem("cwg_pro_projects",JSON.stringify(saved));}catch(e){}
+ updateProProjectProgress();
+});
+async function refreshProStatus(){
+ const token=getSession();
+ if(!token){setProAccess(false);proStatus.textContent="Sign in to check your membership.";proManage.hidden=true;return;}
+ try{
+  const r=await fetch(BILLING_API+"/billing/status",{headers:{Authorization:"Bearer "+token}});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not check membership.");
+  const s=d.subscription;
+  const eligible=!!s&&["trialing","active"].includes(s.status);
+  setProAccess(eligible);
+  if(!s||!["trialing","active","past_due"].includes(s.status)){proStatus.textContent="No active Pro subscription yet.";proManage.hidden=true;return;}
+  proManage.hidden=false;
+  let label=s.status==="trialing"?"Free trial active":s.status==="active"?"Pro membership active":"Payment needs attention";
+  if(s.trial_end)label+=" · trial ends "+new Date(Number(s.trial_end)*1000).toLocaleDateString();
+  proStatus.textContent=label;
+ }catch(e){setProAccess(false);proStatus.textContent="Membership status could not be loaded. Please try again.";}
+}
+
 async function startProCheckout(){
  const token=getSession();
  if(!token){openAuth();showAuthStatus("Please sign in before starting Pro.");proStatus.textContent="Please sign in, then try again.";return;}
@@ -308,6 +358,6 @@ async function handleProReturn(){
  catch(e){proStatus.textContent=e.message||"Checkout confirmation is still pending. Refresh shortly.";}
 }
 
-refreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
+updateProProjectProgress();refreshAuth().then(()=>{refreshProStatus();handleProReturn();});handleAuthLink();
 
 </script></body></html>
