@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Code With Gemini Academy",
+  "short_name": "Gemini Academy",
+  "description": "Learn to code with interactive lessons, projects and Gemini AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {"src": "./icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
