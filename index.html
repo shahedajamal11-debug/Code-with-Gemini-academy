@@ -384,11 +384,11 @@ const BILLING_API = "https://code-with-gemini-ai.shaheda-jamal11.workers.dev";
 const proStart=document.querySelector("#pro-start"),proManage=document.querySelector("#pro-manage"),proStatus=document.querySelector("#pro-status");
 let proAccess=false;
 function showAuraProScreen(){
- if(!proAccess)return;
+ if(!proAccess||document.body.classList.contains("aura-max-screen"))return;
  document.body.classList.add("aura-pro-screen");
 }
-function showAuraMaxScreen(){document.body.classList.add("aura-max-screen");}
-function hideAuraMaxScreen(){document.body.classList.remove("aura-max-screen");}
+function showAuraMaxScreen(){document.body.classList.remove("aura-pro-screen");document.body.classList.add("aura-max-screen");}
+function hideAuraMaxScreen(){document.body.classList.remove("aura-max-screen");if(proAccess)document.body.classList.add("aura-pro-screen");}
 function showFreeAcademy(){
  document.body.classList.remove("aura-pro-screen","aura-max-screen");
 }
